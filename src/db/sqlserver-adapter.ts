@@ -107,7 +107,8 @@ export class SqlServerAdapter implements DbAdapter {
               const driver = connectionInfo.driver ?? 'ODBC Driver 18 for SQL Server';
               cfg.conn_str = cfg.conn_str.replace(/Driver=\{[^}]*\}|Driver=[^;]*/i, `Driver={${driver}}`);
               if (mars && !cfg.conn_str.includes('MultipleActiveResultSets')) {
-                cfg.conn_str += ';MultipleActiveResultSets=True';
+                // ODBC Driver 18.7 accepts only Yes/No here and rejects True.
+                cfg.conn_str += ';MultipleActiveResultSets=Yes';
               }
             }
           },
